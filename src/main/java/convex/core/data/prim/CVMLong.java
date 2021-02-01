@@ -57,4 +57,13 @@ public class CVMLong extends APrimitive {
 		return Long.class;
 	}
 
+	@Override
+	public double doubleValue() {
+		return (double)value;
+	}
+	
+	public static CVMLong parse(String s) {
+		return create(Long.parseLong(s));
+	}
+
 }
