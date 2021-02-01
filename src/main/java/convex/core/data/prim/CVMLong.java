@@ -7,7 +7,7 @@ import convex.core.exceptions.InvalidDataException;
 /**
  * Class for CVM long values.
  * 
- * Longs are signed 64-but integers, and are the prmary fixed point integer type on the CVM.
+ * Longs are signed 64-bit integers, and are the primary fixed point integer type on the CVM.
  */
 public final class CVMLong extends APrimitive {
 
