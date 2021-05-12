@@ -23,4 +23,9 @@ public class Any extends AType {
 		return true;
 	}
 
+	@Override
+	public String toString() {
+		return "Any";
+	}
+
 }
