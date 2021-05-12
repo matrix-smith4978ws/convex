@@ -8,6 +8,10 @@ import convex.core.data.ACell;
 public class Nil extends AType {
 
 	public static final Nil INSTANCE = new Nil();
+	
+	private Nil() {
+		
+	}
 
 	@Override
 	public boolean check(ACell value) {
