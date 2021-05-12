@@ -32,4 +32,9 @@ public final class Long extends ANumericType {
 		return false;
 	}
 
+	@Override
+	protected CVMLong defaultValue() {
+		return CVMLong.ZERO;
+	}
+
 }
