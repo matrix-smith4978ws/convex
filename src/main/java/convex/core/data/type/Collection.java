@@ -21,7 +21,7 @@ public class Collection extends AType {
 
 	@Override
 	public boolean allowsNull() {
-		return true;
+		return false;
 	}
 
 	@Override
