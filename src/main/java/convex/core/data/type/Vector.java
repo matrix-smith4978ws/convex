@@ -7,12 +7,13 @@ import convex.core.data.Vectors;
 /**
  * Type that represents any CVM collection
  */
-public class Vector extends AType {
+@SuppressWarnings("rawtypes")
+public class Vector extends AStandardType<AVector> {
 
 	public static final Vector INSTANCE = new Vector();
 	
 	private Vector() {
-		
+		super(AVector.class);
 	}
 
 	@Override
@@ -20,10 +21,6 @@ public class Vector extends AType {
 		return (value instanceof AVector);
 	}
 
-	@Override
-	public boolean allowsNull() {
-		return false;
-	}
 
 	@Override
 	public String toString() {
@@ -31,20 +28,13 @@ public class Vector extends AType {
 	}
 
 	@Override
-	protected AVector<?> defaultValue() {
+	public AVector<?> defaultValue() {
 		return Vectors.empty();
 	}
 	
 	@Override
-	protected AVector<?> implicitCast(ACell a) {
-		if (a instanceof AVector) return (AVector<?>)a;
+	public AVector implicitCast(ACell a) {
+		if (a instanceof AVector) return (AVector)a;
 		return null;
 	}
-	
-	@SuppressWarnings("rawtypes")
-	@Override
-	protected Class<AVector> getJavaClass() {
-		return AVector.class;
-	}
-
 }
