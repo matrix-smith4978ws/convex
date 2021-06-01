@@ -27,7 +27,6 @@ public class RecurValue extends ATrampoline {
 		return new RecurValue(values);
 	}
 
-
 	@Override
 	public String toString() {
 		AVector<?> seq = Vectors.create(args); // should always convert OK
