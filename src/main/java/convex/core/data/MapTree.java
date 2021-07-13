@@ -452,12 +452,11 @@ public class MapTree<K extends ACell, V extends ACell> extends AHashMap<K, V> {
 	 * 
 	 * @param bb
 	 * @param count
-	 * @param includeValues If values should be included
 	 * @return TreeMap instance as read from ByteBuffer
 	 * @throws BadFormatException
 	 */
 	@SuppressWarnings("unchecked")
-	public static <K extends ACell, V extends ACell> MapTree<K, V> read(ByteBuffer bb, long count, boolean includeValues) throws BadFormatException {
+	public static <K extends ACell, V extends ACell> MapTree<K, V> read(ByteBuffer bb, long count) throws BadFormatException {
 		int shift = bb.get();
 		short mask = bb.getShort();
 
