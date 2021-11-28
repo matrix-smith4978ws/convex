@@ -16,11 +16,11 @@ public class AcquireState {
 		//EtchStore etch=EtchStore.createTemp("acquire-testing");
 		//Stores.setCurrent(etch);
 
-		InetSocketAddress hostAddress = new InetSocketAddress("convex.world",  43579);
+		InetSocketAddress hostAddress = new InetSocketAddress("convex.world",  18888);
 
 		Convex convex = Convex.connect(hostAddress, null,null);
 
-		State state=convex.acquireState().get(5000, TimeUnit.MILLISECONDS);
+		State state=convex.acquireState().get(15000, TimeUnit.MILLISECONDS);
 
 		System.out.println(state);
 	}
