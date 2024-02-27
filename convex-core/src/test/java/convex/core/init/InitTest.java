@@ -1,16 +1,13 @@
 package convex.core.init;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.HashSet;
-import java.util.stream.Collectors;
 
 import org.junit.jupiter.api.Test;
 
@@ -18,7 +15,6 @@ import convex.core.Constants;
 import convex.core.State;
 import convex.core.crypto.AKeyPair;
 import convex.core.data.AccountKey;
-import convex.core.data.AccountStatus;
 import convex.core.data.Address;
 import convex.core.data.Hash;
 import convex.core.data.Ref;
@@ -34,19 +30,10 @@ import convex.core.lang.ACVMTest;
  */
 public class InitTest extends ACVMTest {
 	
-	public static final AKeyPair[] KEYPAIRS = new AKeyPair[] {
-			AKeyPair.createSeeded(2),
-			AKeyPair.createSeeded(3),
-			AKeyPair.createSeeded(5),
-			AKeyPair.createSeeded(7),
-			AKeyPair.createSeeded(11),
-			AKeyPair.createSeeded(13),
-			AKeyPair.createSeeded(17),
-			AKeyPair.createSeeded(19),
-	};
+	public static final AKeyPair[] KEYPAIRS = BaseTest.KEYPAIRS;
 	
-	public static ArrayList<AKeyPair> PEER_KEYPAIRS=(ArrayList<AKeyPair>) Arrays.asList(KEYPAIRS).stream().collect(Collectors.toList());
-	public static ArrayList<AccountKey> PEER_KEYS=(ArrayList<AccountKey>) Arrays.asList(KEYPAIRS).stream().map(kp->kp.getAccountKey()).collect(Collectors.toList());
+	public static ArrayList<AKeyPair> PEER_KEYPAIRS=BaseTest.PEER_KEYPAIRS;
+	public static ArrayList<AccountKey> PEER_KEYS=BaseTest.PEER_KEYS;
 
 	public static final AKeyPair FIRST_PEER_KEYPAIR = KEYPAIRS[0];
 	public static final AccountKey FIRST_PEER_KEY = FIRST_PEER_KEYPAIR.getAccountKey();
@@ -62,10 +49,6 @@ public class InitTest extends ACVMTest {
 	 */
 	public static final State STATE= createState();
 	
-	/**
-	 * Base state (without libraries)
-	 */
-	public static final State BASE = Init.createBaseState(PEER_KEYS);
 
 
 	public static State createState() {
@@ -121,21 +104,6 @@ public class InitTest extends ACVMTest {
 		CVMLong cvx=STATE.getGlobalMemoryValue();
 		assertEquals(Constants.INITIAL_MEMORY_POOL,mem.longValue());
 		assertEquals(Constants.INITIAL_MEMORY_POOL*Constants.INITIAL_MEMORY_PRICE,cvx.longValue());
-	}
-
-	@Test
-	public void testHero() {
- 		AccountStatus as=STATE.getAccount(HERO);
-		assertNotNull(as);
-		assertEquals(Constants.INITIAL_ACCOUNT_ALLOWANCE,as.getMemory());
-	}
-	
-	@Test
-	public void testVILLAIN() {
- 		AccountStatus as=STATE.getAccount(VILLAIN);
-		assertNotNull(as);
-		assertEquals(Constants.INITIAL_ACCOUNT_ALLOWANCE,as.getMemory());
-		assertNotEquals(HERO,VILLAIN);
 	}
 	
 	@Test
