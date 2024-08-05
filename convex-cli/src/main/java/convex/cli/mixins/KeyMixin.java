@@ -49,8 +49,9 @@ public class KeyMixin extends AMixin {
 			
 			this.keyPassword=new String(keypass);
 		}
+		
 		if (keypass.length == 0) {
-			paranoia("Cannot use an empty private key password");
+			paranoia("Cannot use an empty private key password in --strict-security mode");
 		}
 		return keypass;
 	}
