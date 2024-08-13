@@ -10,15 +10,15 @@
 
 ;;;;;;;;;; Values
 
-(def counter
+(define counter
   ^{:doc {:description "Used for creating NFT ids."}}
   0)
 
-(def offers
+(define offers
   ^{:doc {:description "Map of `owner` -> map of `recipient address` -> `set of NFT ids`"}}
   {})
 
-(def meta
+(define meta
   ^{:doc {:description "Map of ID -> NFT metadata. May be nil for no metadata"}}
   {})
 
