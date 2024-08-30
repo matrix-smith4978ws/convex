@@ -5,4 +5,6 @@ import io.javalin.openapi.OpenApiByFields;
 @OpenApiByFields
 public class CreateAccountResponse {
 	public String address;
+	
+	public String amount;
 }
